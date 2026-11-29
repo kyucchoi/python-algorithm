@@ -1,7 +1,7 @@
 def solution(n):
-    prev, curr = 0, 1
+    a, b = 0, 1
 
-    for _ in range(2, n + 1):
-        prev, curr = curr, (prev + curr) % 1234567
-
-    return curr
+    for _ in range(n):
+        a, b = b, (a + b) % 1234567
+        
+    return a

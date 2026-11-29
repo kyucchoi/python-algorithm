@@ -1,13 +1,13 @@
 def solution(s):
+    last = {}
     answer = []
-    char_positions = {}
-    
-    for i, char in enumerate(s):
-        if char in char_positions:
-            answer.append(i - char_positions[char])
+
+    for i, ch in enumerate(s):
+        if ch in last:
+            answer.append(i - last[ch])
         else:
             answer.append(-1)
+
+        last[ch] = i
         
-        char_positions[char] = i
-    
     return answer
