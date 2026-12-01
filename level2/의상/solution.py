@@ -1,12 +1,12 @@
 def solution(clothes):
-    clothes_dict = {}
+    count = {}
 
-    for name, category in clothes:
-        clothes_dict[category] = clothes_dict.get(category, 0) + 1
+    for name, kind in clothes:
+        count[kind] = count.get(kind, 0) + 1
     
     answer = 1
     
-    for count in clothes_dict.values():
-        answer *= (count + 1)
+    for c in count.values():
+        answer *= c + 1
     
     return answer - 1
