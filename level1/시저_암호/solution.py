@@ -1,10 +1,12 @@
 def solution(s, n):
-    chars = list(s)
-    
-    for i in range(len(chars)):
-        if chars[i].isupper():
-            chars[i] = chr((ord(chars[i]) - ord('A') + n) % 26 + ord('A'))
-        elif chars[i].islower():
-            chars[i] = chr((ord(chars[i]) - ord('a') + n) % 26 + ord('a'))
+    answer = ''
+
+    for ch in s:
+        if ch.isupper():
+            answer += chr((ord(ch) - ord('A') + n) % 26 + ord('A'))
+        elif ch.islower():
+            answer += chr((ord(ch) - ord('a') + n) % 26 + ord('a'))
+        else:
+            answer += ch
             
-    return ''.join(chars)
+    return answer
